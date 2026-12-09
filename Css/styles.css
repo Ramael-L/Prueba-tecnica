@@ -166,6 +166,20 @@ main {
   height: auto;
   border-radius: var(--radius-card);
 }
+
+/* Enlace Learn more: píldora verde lima. */
+.about > div > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.about > div > a:focus-visible { outline-color: var(--color-accent); }
 .space-grid, .pricing-grid { display: grid; gap: 1.5rem; }
 .space-card, .testimonial-card, .pricing-card {
   padding: 1rem;
@@ -215,16 +229,30 @@ main {
 .avatar { flex-shrink: 0; }
 img.avatar { object-fit: cover; }
 
-/* Amelia: el ID coincide con el artículo del HTML. */
+/* Solo Amelia tiene la tarjeta destacada. */
 .testimonial-card#testimonial-1 {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
-.testimonial-card#testimonial-1 p {
+.testimonial-card#testimonial-1 p { color: var(--color-on-accent); }
+/* Tres indicadores circulares, visibles en todos los tamaños. */
+.testimonial-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: .75rem;
+  margin-block: .75rem 1rem;
+}
+.testimonial-controls a {
+  background: var(--color-footer);
+  color: var(--color-text);
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.testimonial-controls a:last-child {
+  background: var(--color-accent);
   color: var(--color-on-accent);
 }
-.testimonial-controls { display: flex; justify-content: center; gap: .5rem; margin-top: 1rem; }
-.testimonial-controls a { background: var(--color-surface); color: var(--color-text); text-decoration: none; }
+.testimonial-controls a:focus-visible { outline-color: var(--color-accent); }
 
 /* 10. Precios y pie: una clase extra destaca un plan sin duplicar la tarjeta. */
 .pricing { text-align: center; }
@@ -251,14 +279,12 @@ img.avatar { object-fit: cover; }
 }
 
 @media (min-width: 1024px) {
-.mobile-menu, .testimonial-controls { display: none; }
+.mobile-menu { display: none; }
 .desktop-nav { display: block; }
 .desktop-nav ul { display: flex; gap: 1.25rem; }
-.testimonial-track, .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-.testimonial-track { overflow: visible; }
+.pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Deja asomar la tercera tarjeta: así el carrusel también se desplaza en escritorio. */
+  .testimonial-card { flex-basis: 38%; }
 .site-footer { display: flex; align-items: center; justify-content: space-around; gap: 1rem; }
 }
 
