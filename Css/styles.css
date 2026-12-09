@@ -76,3 +76,17 @@ a { color: var(--color-accent); }
 }
 .main-nav a:hover { color: var(--color-accent); }
 .desktop-nav { display: none; }
+
+
+/* Portada principal  y difuminacion */
+.hero {
+  padding-block: clamp(3rem, 9vw, 7rem);
+  text-align: center;
+  background:
+  radial-gradient(ellipse at top center, #d6f98a33 0%, transparent 70%),
+  repeating-linear-gradient(135deg, transparent 0 24px, #ffffff0d 24px 25px);
+}
+.hero h1 { max-width: 22ch; margin: 0 auto; font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.1; }
+.hero h1 span { color: var(--color-accent); }
+.hero > p { max-width: 55ch; margin: 1rem auto 1.5rem; }
+.hero form { max-width: 34rem; margin-inline: auto; text-align: left; }
