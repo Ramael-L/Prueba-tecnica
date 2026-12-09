@@ -19,3 +19,7 @@ Respuesta:  #ffb34733). Para que el brillo sea verde lima y se desvanezca hacia 
 
 la solucion que me dio no fue la correcta entonces se lo pedi otra ves espeficicando que queria 
 pero no me daba el resultado que queria asi que mejor lo deje asi por ahora y dejare ese paso al utimo 
+
+despues de que termine de definir mi css le pedi que me diera el difuminado bien y lo logro luego queria empezar con el grid y el flexbox para divir las tarjetas y que la pagina se vea como lo solicitado pero tenia un problema que me estaba empezando a estresar y es que la imagen del baner no se divida no sabia si era por que no estaba aplicando el grid a la clase correcta o que asi que le pregunte a la i.a 
+
+respuesta: Tu CSS decía .about { display: grid; }, pero ninguna sección tenía la clase about en minúsculas. La imagen ya estaba bien ubicada: sin Grid, el navegador simplemente la ponía debajo del texto. Al corregir la clase, Grid toma los dos hijos de la sección (el <div> del texto y la <img>) y los pone lado a lado desde 768px. En celular siguen apilados a propósito.

@@ -14,7 +14,6 @@
 
 /* 2. Estilos base */
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   background: var(--color-bg);
@@ -22,13 +21,11 @@ body {
   font-family: "Inter", Arial, sans-serif;
   line-height: 1.5;
 }
-
 main section, .site-header {
   max-width: 72rem;
   margin-inline: auto;
   padding-inline: 1rem;
 }
-
 main section { padding-block: 3rem; }
 h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.2; }
 p { color: var(--color-muted); }
@@ -56,7 +53,6 @@ a { color: var(--color-accent); }
   gap: 1rem;
   padding-block: .75rem;
 }
-
 .site-header > a, .main-nav a {
   display: inline-flex;
   align-items: center;
@@ -64,10 +60,8 @@ a { color: var(--color-accent); }
   color: var(--color-text);
   text-decoration: none;
 }
-
 .site-header > a { gap: .25rem; font-weight: 700; }
 .site-header > a span { color: var(--color-accent); font-size: .75rem; }
-
 .mobile-menu summary {
   min-height: 44px;
   padding: .55rem .85rem;
@@ -75,24 +69,22 @@ a { color: var(--color-accent); }
   border-radius: var(--radius-pill);
   cursor: pointer;
 }
-
 .main-nav ul, .site-footer ul, .space-grid, .pricing-grid {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
 .main-nav a:hover { color: var(--color-accent); }
 .desktop-nav { display: none; }
 
-/* 5. Brillos laterales en el baner*/
+/* 5. Brillos laterales detrás de las secciones */
 main {
   background:
     radial-gradient(ellipse 28rem 22rem at 100% 48%, #d6f98a25, transparent),
     radial-gradient(ellipse 25rem 19rem at 0% 83%, #d6f98a22, transparent);
 }
 
-/* Difuminacion */
+/* Portada: brillo superior y líneas diagonales */
 .hero {
   padding-block: clamp(3rem, 9vw, 7rem);
   text-align: center;
@@ -100,25 +92,22 @@ main {
     radial-gradient(ellipse at top left, #d6f98a2e, transparent 65%),
     repeating-linear-gradient(60deg, transparent 0 24px, #ffffff0a 24px 25px);
 }
-
 .hero h1 {
   max-width: 22ch;
   margin: 0 auto;
   font-size: clamp(2rem, 6vw, 4.5rem);
   line-height: 1.1;
 }
-
 .hero h1 span { color: var(--color-accent); }
 .hero > p { max-width: 55ch; margin: 1rem auto 1.5rem; }
 .hero form { max-width: 34rem; margin-inline: auto; text-align: left; }
 
-
+/* 6. Formularios: misma píldora arriba y en el boletín */
 .form-inline {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: .5rem;
 }
-
 .form-inline input {
   grid-area: 1 / 1 / 2 / 3;
   width: 100%;
@@ -131,10 +120,10 @@ main {
   color: var(--color-text);
   font: inherit;
 }
-
 .form-inline button {
   grid-area: 1 / 2;
   z-index: 1;
+  min-height: 44px;
   padding: 0 1rem;
   border: 0;
   border-radius: var(--radius-pill);
@@ -142,6 +131,32 @@ main {
   color: var(--color-on-accent);
   font-weight: 700;
 }
-
 .form-inline label { grid-area: 2 / 1 / 3 / 3; }
-.form-inline .form-error { grid-area: 3 / 1 / 4 / 3; }
+.form-inline .form-error {
+  grid-area: 3 / 1 / 4 / 3;
+  display: none;
+  margin: 0;
+  color: var(--color-error);
+}
+.form-inline input:user-invalid { border-color: var(--color-error); }
+.form-inline input:user-invalid + .form-error { display: block; }
+
+/* 7. Bloques de contenido: el Grid exterior separa texto y contenido.
+   En Espacios, el Grid interior solo separa las tarjetas: no las pone en fila. */
+.about, .spaces, .faq { display: grid; gap: 1.5rem; align-items: start; }
+.about > *, .spaces > *, .faq > * { min-width: 0; }
+
+.about img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+.space-grid, .pricing-grid { display: grid; gap: 1rem; }
+.space-card, .testimonial-card, .pricing-card {
+  padding: 1rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.space-card h3, .space-card p { margin: 0; }
+.space-card p { margin-top: .25rem; }
