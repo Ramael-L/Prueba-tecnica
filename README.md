@@ -20,6 +20,8 @@ Lo que más me costó fue poner la imagen al lado del texto: en HTML había escr
 - Para verlo en local, abro `index.html` en el navegador o con Live Preview.
 - Pendiente: enlace de GitHub Pages, capturas a 375 px y 1440 px, y captura del validador W3C.
 
+- link de github pages: https://ramael-l.github.io/Prueba-tecnica/
+
 ## Uso de IA
 
 Usé ChatGPT para revisar mi HTML y CSS, proponer correcciones de código y ajustar algunos detalles visuales. Dejé ejemplos en [PROMPTS.md](PROMPTS.md).
