@@ -11,7 +11,7 @@
   --radius-card: 24px;
   --radius-pill: 999px;
 }
-/* 2. Base: border-box incluye relleno y borde dentro del ancho. */
+/*Base: border-box incluye relleno y borde dentro del ancho*/
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -43,3 +43,36 @@ a { color: var(--color-accent); }
   font-weight: 600;
   text-transform: uppercase;
 }
+
+
+
+  *Encabezado:
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .75rem;
+}   
+.site-header > a, .main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.site-header > a { align-self: start; gap: .25rem; font-weight: 700; }
+.site-header > a span { color: var(--color-accent); font-size: .75rem; }
+.mobile-menu summary {
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+.main-nav ul, .site-footer ul, .space-grid, .pricing-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.main-nav a:hover { color: var(--color-accent); }
+.desktop-nav { display: none; }
