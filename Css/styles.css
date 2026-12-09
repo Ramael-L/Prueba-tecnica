@@ -212,7 +212,17 @@ main {
   border-radius: 50%;
 }
 
-.avatar { flex-shrink: 0; background: var(--color-accent); color: var(--color-on-accent); }
+.avatar { flex-shrink: 0; }
+img.avatar { object-fit: cover; }
+
+/* Amelia: el ID coincide con el artículo del HTML. */
+.testimonial-card#testimonial-1 {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.testimonial-card#testimonial-1 p {
+  color: var(--color-on-accent);
+}
 .testimonial-controls { display: flex; justify-content: center; gap: .5rem; margin-top: 1rem; }
 .testimonial-controls a { background: var(--color-surface); color: var(--color-text); text-decoration: none; }
 
