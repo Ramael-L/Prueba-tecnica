@@ -1,40 +1,42 @@
-Como primer pront le pedi a la i.a que completara lo que va en la ultima tarjeta de jacob joustar
- 
+# Bitácora de uso de IA | Valhalla
 
- pront : auto completa esto (img)
+Usé ChatGPT para revisar y corregir partes de mi HTML y CSS, ajustar el diseño y completar un texto de muestra. Estos son cinco ejemplos de lo que pregunté y de lo que terminé usando.
 
-  respuesta : Jacob Joustar
-  Chief Manager
-  “Embrace really nails it! Creative ideas meet an approachable style. They’re where artistry meets strategy. I’m thrilled with what we achieved!”
+## 1. Texto del testimonio de Jacob Joustar
 
-Completé las partes cortadas como una propuesta; no se alcanza a leer la cita original entera.
+- **Objetivo:** Completar la parte de la tarjeta que se veía cortada en la imagen.
+- **Prompt:** «auto completa esto su nombre es jacob joustar».
+- **Técnica:** Adjunté una imagen de referencia y di el nombre correcto.
+- **Respuesta y decisión:** La IA propuso un texto en inglés para la tarjeta. Lo usé como texto de muestra porque la captura no permitía leer la cita original completa.
+
+## 2. Difuminado del fondo
+
+- **Objetivo:** Ubicar el brillo verde en las zonas que mostraba el diseño.
+- **Prompt:** «se sigo viendo mal mira el ejemplo que te mande necesito eso».
+- **Técnica:** Compartí mi CSS y pedí comparar el resultado con la referencia.
+- **Respuesta y decisión:** Los primeros intentos ponían el brillo en la portada o al final de la página. Al revisar el ejemplo, identifiqué que iba a los lados. Dejé el brillo de arriba en `.hero` y puse los dos brillos laterales en `main`.
+
+## 3. Imagen al lado del texto
+
+- **Objetivo:** Hacer que Grid acomodara el texto y la imagen en dos columnas.
+- **Prompt:** «este es mi index dime por que no esta como necesito y mandamelo corregido».
+- **Técnica:** Adjunté el HTML y pedí que diagnosticara el problema.
+- **Respuesta y decisión:** En el HTML tenía `class="About Us"`, pero el CSS buscaba `.about`. Cambié la clase a `about` y dejé la imagen fuera del `div` del texto. Así quedan lado a lado en pantallas anchas y apiladas en celular.
+
+## 4. Formulario del boletín
+
+- **Objetivo:** Que el campo y el botón quedaran juntos abajo, igual que en la portada.
+- **Prompt:** «se ve perfecto pero ahora quiero que se vea asi abajo tanbien».
+- **Técnica:** Mostré el resultado que ya funcionaba y pedí reutilizarlo.
+- **Respuesta y decisión:** Usé `.form-inline` en los dos formularios, con un `id` distinto para cada campo. Quité una regla de escritorio que mandaba el campo y el botón del boletín a otra fila.
+
+## 5. Fotos de los testimonios
+
+- **Objetivo:** Poner las fotos dentro de los círculos sin que se estiraran.
+- **Prompt:** «listo y ahora para ponerle la foto a las personas».
+- **Técnica:** Pedí un cambio puntual sobre las tarjetas que ya tenía.
+- **Respuesta y decisión:** Cambié los círculos vacíos por imágenes y usé `object-fit: cover`. La ruta sugerida era de ejemplo, así que la adapté a mi carpeta real, `assets/icons/`.
+
+Tambien utilize la i.a para darle orden y a mis registros 
 
 
-Luego en el momento de la cuarta regla del css cuando estaba haciendo la parte principal me tope con un problema y este era que no sabia como hacer la difuminacion le mande este pront a la i.a 
-
-necesito hacer una difuminacion este es el css que tengo le mande el css y le mande una imagen de el ejemplo que nos dieron a replicar 
-
-Respuesta:  #ffb34733). Para que el brillo sea verde lima y se desvanezca hacia abajo, reemplaza solo el background dentro de .hero: - Primera línea: el brillo empieza arriba, en el centro. #d6f98a33 es tu verde lima con un 20 % de opacidad; hacia el 70% se vuelve transparente y deja ver el fondo oscuro del body.
-- Segunda línea: dibuja las rayas diagonales. Si quieres solo el brillo, elimina esa línea y termina la primera con ; en vez de ,.
-
-la solucion que me dio no fue la correcta entonces se lo pedi otra ves espeficicando que queria 
-pero no me daba el resultado que queria asi que mejor lo deje asi por ahora y dejare ese paso al utimo 
-
-despues de que termine de definir mi css le pedi que me diera el difuminado bien y lo logro luego queria empezar con el grid y el flexbox para divir las tarjetas y que la pagina se vea como lo solicitado pero tenia un problema que me estaba empezando a estresar y es que la imagen del baner no se divida no sabia si era por que no estaba aplicando el grid a la clase correcta o que asi que le pregunte a la i.a 
-
-respuesta: Tu CSS decía .about { display: grid; }, pero ninguna sección tenía la clase about en minúsculas. La imagen ya estaba bien ubicada: sin Grid, el navegador simplemente la ponía debajo del texto. Al corregir la clase, Grid toma los dos hijos de la sección (el <div> del texto y la <img>) y los pone lado a lado desde 768px. En celular siguen apilados a propósito.
-
-
-despues pregunte como ponerle foto a las personas 
-respuesta: En index.html, busca el testimonio de Amelia Joseph. Dentro de su <figcaption>, reemplaza el <span class="avatar" aria-hidden="true"></span> por esta imagen:
-
-<img class="avatar" src="assets/img/avatares/amelia-joseph.jpg"
-     alt="" width="44" height="44">
-Guarda la foto en assets/img/avatares/ y ajusta el nombre y la extensión del src al archivo real. Deja el nombre de Amelia al lado, donde ya está. Por eso la foto puede llevar alt="".
-
-En Css/styles.css, debajo de .avatar, agrega:
-
-img.avatar {
-  object-fit: cover;
-}
-Tu clase .avatar ya la hace redonda. object-fit: cover llena el círculo sin estirar la cara. Cuando se vea la primera, haz lo mismo con Jacob Joshua y Jacob Joustar, cambiando solo el src.

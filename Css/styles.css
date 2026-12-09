@@ -136,7 +136,7 @@ main {
   color: var(--color-on-accent);
   font-weight: 700;
 }
-/* La etiqueta sigue accesible aunque no aparezca en pantalla. */
+/* La etiqueta sigue accesible aunque no aparezca en pantalla*/
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -156,7 +156,7 @@ main {
 .form-inline input:user-invalid { border-color: var(--color-error); }
 .form-inline input:user-invalid + .form-error { display: block; }
 
-/*  Grid principal. */
+/*  Grid principal*/
 .about, .spaces, .faq { display: grid; gap: 1.5rem; align-items: start; }
 .about > *, .spaces > *, .faq > * { min-width: 0; }
 
@@ -167,7 +167,7 @@ main {
   border-radius: var(--radius-card);
 }
 
-/* Enlace Learn more: píldora verde lima. */
+/* Enlace Learn more: píldora verde lima */
 .about > div > a {
   display: inline-flex;
   align-items: center;
@@ -199,7 +199,7 @@ main {
   padding-block: .5rem;
   cursor: pointer;
 }
-/* Indicador visual: una línea horizontal y otra vertical. */
+/* Indicador visual: una línea horizontal y otra vertical */
 .faq summary::after {
   content: "";
   flex: 0 0 1rem;
@@ -229,13 +229,13 @@ main {
 .avatar { flex-shrink: 0; }
 img.avatar { object-fit: cover; }
 
-/* Solo Amelia tiene la tarjeta destacada. */
+/* Solo Amelia tiene la tarjeta destacada */
 .testimonial-card#testimonial-1 {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
 }
 .testimonial-card#testimonial-1 p { color: var(--color-on-accent); }
-/* Tres indicadores circulares, visibles en todos los tamaños. */
+/* Tres indicadores circulares, visibles en todos los tamaños*/
 .testimonial-controls {
   display: flex;
   justify-content: flex-end;
@@ -254,7 +254,7 @@ img.avatar { object-fit: cover; }
 }
 .testimonial-controls a:focus-visible { outline-color: var(--color-accent); }
 
-/* 10. Precios y pie: una clase extra destaca un plan sin duplicar la tarjeta. */
+/* Precios y Footer extra destaca un plan sin duplicar la tarjeta*/
 .pricing { text-align: center; }
 .pricing-card { display: flex; flex-direction: column; text-align: left; }
 .pricing-card > p { margin-top: 0; color: var(--color-text); font-size: 1.2rem; font-weight: 700; }
@@ -267,10 +267,10 @@ img.avatar { object-fit: cover; }
 .site-footer { padding: 1.5rem 1rem; text-align: center; background: var(--color-footer); }
 .site-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; }
 
-/* Diseño responsive */
+/* Diseño responsive MEDIA QUERES */
 
 @media (min-width: 768px) {
-/* Dos columnas: texto e imagen, texto y servicios, preguntas y boletín. */
+/* Dos columnas: texto e imagen, texto y servicios, preguntas y boletín*/
 .about, .spaces, .faq {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -283,12 +283,13 @@ img.avatar { object-fit: cover; }
 .desktop-nav { display: block; }
 .desktop-nav ul { display: flex; gap: 1.25rem; }
 .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* Deja asomar la tercera tarjeta: así el carrusel también se desplaza en escritorio. */
+
+  /* Deja asomar la tercera tarjeta: así el carrusel también se desplaza en escritorio*/
   .testimonial-card { flex-basis: 38%; }
 .site-footer { display: flex; align-items: center; justify-content: space-around; gap: 1rem; }
 }
 
-/* Solo anima el salto entre secciones si la persona no pidió reducir movimiento. */
+/* Solo anima el salto entre secciones si la persona no pidió reducir movimiento */
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
